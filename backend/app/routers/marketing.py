@@ -449,7 +449,7 @@ def pricing_page_en(request: Request):
 # Crawlers de moteurs de réponse IA : on les autorise explicitement (visibilité AEO).
 _AI_AGENTS = [
     "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User",
-    "ClaudeBot", "Claude-Web", "Google-Extended", "Applebot-Extended", "CCBot",
+    "ClaudeBot", "Claude-SearchBot", "Claude-User", "Claude-Web", "Google-Extended", "Applebot-Extended", "CCBot",
 ]
 
 
@@ -572,6 +572,9 @@ def llms_txt(request: Request):
 - Vacances de Noël 2026 : du samedi 19 décembre 2026 au lundi 4 janvier 2027, zones A, B et C. Avec un partage par moitié (année de référence = année du début des vacances, donc paire), le parent « années paires » a du 19 au 26 décembre (Noël), l'autre parent du 27 décembre au 3 janvier (Nouvel An) ; passage le dimanche 27 décembre. Page : {base}{NOEL_PATH} ; guide : {base}/blog/vacances-noel-2026-garde-alternee
 - Vacances d'été 2027 : à partir du samedi 3 juillet 2027. 2027 est une année impaire : avec un partage par moitié, le parent « années impaires » part en premier ; variantes courantes : juillet/août alternés, quinzaines. Guide : {base}/blog/vacances-ete-garde-alternee-juillet-aout
 - Pension alimentaire en résidence alternée (table de référence du ministère de la Justice, indicative) : (revenu net mensuel du débiteur − minimum vital ≈ 650 €, montant du RSA personne seule) × 9 % pour 1 enfant, 7,8 % par enfant pour 2, 6,7 % par enfant pour 3. Exemple : 2 000 € nets, 1 enfant → ≈ 121 €/mois. Guide : {base}/blog/calcul-pension-alimentaire-garde-alternee-exemples
+- Pension alimentaire impayée : relance écrite, puis intermédiation financière de l'Aripa (Caf/MSA, gratuite), qui collecte la pension et peut recouvrer les impayés ; ou commissaire de justice (paiement direct sur les 6 derniers mois, saisies). Plainte pour abandon de famille possible au-delà de 2 mois d'impayés. Impayés réclamables sur 5 ans. Parent isolé : allocation de soutien familial en avance, 200,78 €/mois/enfant depuis avril 2026. Guide : {base}/blog/pension-alimentaire-impayee-que-faire
+- Allocations familiales en résidence alternée : allocataire unique ou partage des allocations familiales (moitié chacun), au choix des parents ; sans accord, la Caf partage. Seules les allocations familiales se partagent (pas le complément familial ni l'ARS). Formulaire cerfa 14000. Guide : {base}/blog/garde-alternee-caf-allocations-familiales
+- Impôts en résidence alternée : ¼ de part par parent pour chacun des 2 premiers enfants, ½ part à partir du 3e ; case T (parent vivant seul) : +¼ de part pour 1 enfant, +½ à partir de 2 ; pension alimentaire non déductible quand les deux parents ont les parts ; crédit frais de garde < 6 ans plafonné à 875 € par parent. Guide : {base}/blog/garde-alternee-impots-parts-fiscales
 - Rythmes de garde alternée les plus utilisés : semaine/semaine, 2-2-3 (jeunes enfants), 2-2-5-5 ; garde classique : un week-end sur deux et la moitié des vacances.
 
 ## Guides

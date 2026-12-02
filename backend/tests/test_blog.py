@@ -176,3 +176,27 @@ def test_tool_box_follows_frontmatter(client):
     assert 'data-tool="pension"' in pension and "/outils/revalorisation-pension-alimentaire" in pension
     default = client.get("/blog/semaine-53-garde-alternee-janvier-2027").text
     assert 'data-tool="vacances"' in default
+
+
+def test_new_seo_guides_render_with_structured_data(client):
+    for slug in (
+        "pension-alimentaire-impayee-que-faire",
+        "garde-alternee-caf-allocations-familiales",
+        "garde-alternee-impots-parts-fiscales",
+    ):
+        r = client.get(f"/blog/{slug}")
+        assert r.status_code == 200, slug
+        assert '"@type":"FAQPage"' in r.text
+        assert '"@type":"BreadcrumbList"' in r.text
+        assert '"dateModified":' in r.text
+        assert f'/blog/{slug}"' in r.text
+
+
+def test_llms_txt_and_robots_cover_new_guides(client):
+    text = client.get("/llms.txt").text
+    for slug in ("pension-alimentaire-impayee-que-faire", "garde-alternee-caf-allocations-familiales",
+                 "garde-alternee-impots-parts-fiscales"):
+        assert f"/blog/{slug}" in text
+    robots = client.get("/robots.txt").text
+    for agent in ("GPTBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended"):
+        assert f"User-agent: {agent}" in robots
