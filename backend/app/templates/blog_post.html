@@ -6,7 +6,10 @@
 <meta property="og:description" content="{{ article.description }}" />
 <meta property="og:type" content="article" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":{{ article.title | tojson }},"datePublished":"{{ article.date.isoformat() }}","description":{{ article.description | tojson }},"inLanguage":"fr-FR"}
+{"@context":"https://schema.org","@type":"Article","headline":{{ article.title | tojson }},"description":{{ article.description | tojson }},"inLanguage":"fr-FR","datePublished":"{{ article.date.isoformat() }}","dateModified":"{{ article.modified.isoformat() }}","url":"{{ site_url }}/blog/{{ article.slug }}","mainEntityOfPage":"{{ site_url }}/blog/{{ article.slug }}","author":{"@type":"Organization","name":"Alternly","url":"{{ site_url }}/"},"publisher":{"@id":"{{ site_url }}/#organization"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alternly","item":"{{ site_url }}/"},{"@type":"ListItem","position":2,"name":"Guides","item":"{{ site_url }}/blog"},{"@type":"ListItem","position":3,"name":{{ article.title | tojson }},"item":"{{ site_url }}/blog/{{ article.slug }}"}]}
 </script>
 {% if article.faq %}
 <script type="application/ld+json">

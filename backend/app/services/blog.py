@@ -22,6 +22,12 @@ class Article:
     faq: list[tuple[str, str]] = field(default_factory=list)
     # Encart outil affiché après l'introduction (frontmatter `tool:`) : vacances par défaut.
     tool: str = "vacances"
+    # Date de mise à jour (frontmatter `updated:`), pour `dateModified` ; sinon la date de publication.
+    updated: date | None = None
+
+    @property
+    def modified(self) -> date:
+        return self.updated or self.date
 
 
 def _parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
@@ -86,6 +92,10 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             published = date.fromisoformat(meta.get("date", ""))
         except ValueError:
             continue  # article sans date valide : ignoré plutôt que de casser le blog
+        try:
+            updated = date.fromisoformat(meta["updated"]) if meta.get("updated") else None
+        except ValueError:
+            updated = None
         articles.append(
             Article(
                 slug=path.stem,
@@ -95,6 +105,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
                 body_md=body,
                 faq=extract_faq(body),
                 tool=meta.get("tool", "vacances"),
+                updated=updated,
             )
         )
     articles.sort(key=lambda a: a.date, reverse=True)
