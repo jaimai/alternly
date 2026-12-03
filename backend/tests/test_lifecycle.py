@@ -47,10 +47,10 @@ def user_row(db, user_id) -> User:
     return db.get(User, user_id)
 
 
-def age_user(db, user_id, days, hours=1):
+def age_user(db, user_id, days, hours=1, now=None):
     """Recule la création du compte ; l'e-mail J0 (s'il existe) est reculé d'autant."""
     u = db.get(User, user_id)
-    u.created_at = utcnow() - timedelta(days=days, hours=hours)
+    u.created_at = (now or utcnow()) - timedelta(days=days, hours=hours)
     for log in db.scalars(select(EmailLog).where(EmailLog.user_id == user_id)):
         log.sent_at = u.created_at
     db.commit()
@@ -317,8 +317,10 @@ def two_parent_household(client, auth_headers, db_session, zone="A"):
     )
     assert r.status_code == 200, r.text
     # Comptes anciens : hors séquence de bienvenue (on isole les rappels de vacances).
+    # Daté par rapport au calendrier simulé, pas à la date réelle du test.
+    simulated_now = datetime.combine(TOUSSAINT, datetime.min.time())
     for uid in (owner["id"], partner["id"]):
-        age_user(db_session, uid, 60)
+        age_user(db_session, uid, 60, now=simulated_now)
     return headers, owner, partner, h
 
 
