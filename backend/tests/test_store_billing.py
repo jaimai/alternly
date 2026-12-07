@@ -157,13 +157,27 @@ def test_account_deletion_removes_store_rows(client, auth_headers, db_session):
     assert db_session.query(StoreSubscription).count() == 0
 
 
-def test_sandbox_purchase_never_grants_premium_in_production(client, auth_headers, monkeypatch):
+def test_sandbox_purchase_grants_premium(client, auth_headers):
+    # Apple vérifie l'app avec des achats sandbox sur la production : ils doivent débloquer
+    # Premium, sinon l'app est refusée (« completing the purchase did not unlock content »).
     headers, user = auth_headers()
     send(client, user["id"], "INITIAL_PURCHASE", environment="SANDBOX")
-    assert status(client, headers)["access"] is False
-    monkeypatch.setattr(settings, "revenuecat_allow_sandbox", True)  # backend de recette
-    send(client, user["id"], "INITIAL_PURCHASE", environment="SANDBOX", event_id="evt-sandbox-2")
     assert status(client, headers)["access"] is True
+
+
+def test_store_sync_counts_sandbox_subscriptions(client, auth_headers, monkeypatch):
+    headers, _ = auth_headers()
+    monkeypatch.setattr(settings, "revenuecat_api_key", "sk_test")
+    future = (utcnow() + timedelta(hours=1)).isoformat() + "Z"
+    monkeypatch.setattr(
+        store_billing,
+        "fetch_subscriber",
+        lambda uid: {
+            "entitlements": {"premium": {"product_identifier": "premium_annual", "expires_date": future}},
+            "subscriptions": {"premium_annual": {"store": "APP_STORE", "expires_date": future, "is_sandbox": True}},
+        },
+    )
+    assert client.post("/api/billing/store-sync", headers=headers).json()["access"] is True
 
 
 def test_product_outside_premium_entitlement_is_ignored(client, auth_headers):

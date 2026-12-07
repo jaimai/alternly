@@ -64,7 +64,6 @@ Toutes lues par `backend/app/config.py` (insensibles à la casse).
 | `APPLE_TEAM_ID` / `APPLE_KEY_ID` / `APPLE_PRIVATE_KEY` | vide | Clé « Sign in with Apple » (.p8, `\n` littéraux acceptés) : à la connexion, le code Apple est échangé contre un refresh token (stocké chiffré avec `SECRET_KEY`), révoqué à la suppression du compte (exigé par l'App Store). Vide → pas de révocation. |
 | `APPLE_WEB_REDIRECT_URI` | vide | Return URL du Services ID (`<API>/api/auth/apple/callback`) : requise pour échanger un code obtenu par la page web d'Apple (Android). |
 | `REVENUECAT_ENTITLEMENT` | `premium` | Entitlement RevenueCat qui donne Premium ; les autres produits du projet sont ignorés. |
-| `REVENUECAT_ALLOW_SANDBOX` | `false` | Achats de test (TestFlight, testeurs Play, gratuits) pris en compte. `true` seulement sur un backend de recette, jamais en production. |
 | `PADDLE_API_KEY` | vide | Appels serveur (détail, résiliation, changement d'offre). Vide → gestion d'abonnement indisponible (502/`plan: null`). |
 | `PADDLE_ENV` | `sandbox` | `sandbox` ou `production` (base de l'API Paddle). |
 | `PADDLE_PRICE_ANNUAL` / `PADDLE_PRICE_MONTHLY` | vide | `price_id` des offres. **Source de vérité** : servis à l'app et à la landing par `GET /api/billing/plans` (le mensuel n'est proposé que si `PADDLE_PRICE_MONTHLY` est renseigné ; plus de repli silencieux sur l'annuel). |

@@ -3,7 +3,7 @@
 // relire RevenueCat (POST /billing/store-sync) et affiche le statut qu'il renvoie.
 // Conception : docs/mobile/architecture-technique.md §7.3.
 import { Platform } from 'react-native'
-import Purchases, { PURCHASES_ERROR_CODE, type PurchasesPackage } from 'react-native-purchases'
+import Purchases, { PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases'
 import { api } from './api'
 import type { BillingStatus } from './types'
 
@@ -68,8 +68,9 @@ export async function loadPackages(): Promise<PurchasesPackage[]> {
 }
 
 export async function purchase(pkg: PurchasesPackage): Promise<BillingStatus> {
+  let info: CustomerInfo
   try {
-    await Purchases.purchasePackage(pkg)
+    ;({ customerInfo: info } = await Purchases.purchasePackage(pkg))
   } catch (e) {
     if ((e as { userCancelled?: boolean })?.userCancelled) throw new PurchaseCancelled()
     if ((e as { code?: string })?.code === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) {
@@ -77,13 +78,37 @@ export async function purchase(pkg: PurchasesPackage): Promise<BillingStatus> {
     }
     throw e
   }
-  return api.storeSync()
+  return confirmWithBackend(info)
 }
 
 /** « Restaurer les achats » (obligatoire pour l'App Store) : nouveau téléphone, réinstallation. */
 export async function restore(): Promise<BillingStatus> {
-  await Purchases.restorePurchases()
-  return api.storeSync()
+  return confirmWithBackend(await Purchases.restorePurchases())
+}
+
+const SYNC_RETRY_DELAYS_MS = [1500, 3000, 5000]
+
+/**
+ * Fait valider l'achat par le backend, qui relit RevenueCat. Si le store a déjà confirmé
+ * l'abonnement mais que le backend ne le voit pas encore (RevenueCat ou le webhook en
+ * retard), on réessaie quelques secondes ; puis on le dit, plutôt que de ne rien débloquer
+ * sans explication.
+ */
+async function confirmWithBackend(info: CustomerInfo): Promise<BillingStatus> {
+  const storeConfirmed = Object.keys(info.entitlements.active).length > 0
+  let status = await api.storeSync()
+  for (const delay of SYNC_RETRY_DELAYS_MS) {
+    if (status.access || !storeConfirmed) return status
+    await new Promise((resolve) => setTimeout(resolve, delay))
+    status = await api.storeSync()
+  }
+  if (!status.access && storeConfirmed) {
+    throw new Error(
+      'L’App Store a confirmé votre abonnement, mais son activation prend plus de temps que prévu. ' +
+        'Touchez « Restaurer mes achats » dans quelques instants.',
+    )
+  }
+  return status
 }
 
 export function manageSubscription(): Promise<void> {

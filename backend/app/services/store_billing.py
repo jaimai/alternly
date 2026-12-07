@@ -83,10 +83,6 @@ def _row(db: Session, user: User, source: str) -> StoreSubscription:
     return sub
 
 
-def _sandbox_ignored(is_sandbox: bool) -> bool:
-    return is_sandbox and not settings.revenuecat_allow_sandbox
-
-
 def _grants_premium(event: dict) -> bool:
     """L'événement concerne-t-il l'entitlement Premium (et pas un autre produit du projet) ?"""
     ids = event.get("entitlement_ids")
@@ -101,7 +97,8 @@ def apply_event(db: Session, user: User, event: dict) -> StoreSubscription | Non
     source = _STORES.get(event.get("store", ""))
     if source is None:  # promotionnel, Stripe… : hors périmètre
         return None
-    if _sandbox_ignored(event.get("environment") == "SANDBOX") or not _grants_premium(event):
+    # Les achats sandbox comptent aussi : c'est en sandbox qu'Apple vérifie l'app (cf. config).
+    if not _grants_premium(event):
         return None
     occurred = _ms(event.get("event_timestamp_ms"))
     sub = _row(db, user, source)
@@ -177,7 +174,7 @@ def sync_user(db: Session, user: User) -> None:
     best: dict[str, tuple[datetime | None, str, dict]] = {}
     for product_id, info in (subscriber.get("subscriptions") or {}).items():
         source = _STORES.get(info.get("store", ""))
-        if source is None or product_id not in premium_products or _sandbox_ignored(bool(info.get("is_sandbox"))):
+        if source is None or product_id not in premium_products:
             continue
         expires = _iso(info.get("expires_date"))
         current = best.get(source)

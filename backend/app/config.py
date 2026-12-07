@@ -79,9 +79,9 @@ class Settings(BaseSettings):
     revenuecat_api_key: str = ""
     # Entitlement RevenueCat qui donne Premium : tout autre produit du projet est ignoré.
     revenuecat_entitlement: str = "premium"
-    # Achats de test (TestFlight, testeurs Play) : gratuits, donc jamais Premium en production.
-    # true seulement sur un backend de recette.
-    revenuecat_allow_sandbox: bool = False
+    # Achats sandbox (TestFlight, testeurs App Store Connect, vérification Apple) : toujours
+    # pris en compte. Apple teste les achats intégrés en sandbox sur la version de production
+    # et refuse l'app s'ils ne débloquent rien ; ces abonnements expirent vite (heures à jours).
     paddle_env: str = "sandbox"  # sandbox | production → base de l'API Paddle
     paddle_price_annual: str = ""   # price_id de l'offre annuelle
     paddle_price_monthly: str = ""  # price_id de l'offre mensuelle
