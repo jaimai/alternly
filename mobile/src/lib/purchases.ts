@@ -78,7 +78,7 @@ export async function purchase(pkg: PurchasesPackage): Promise<BillingStatus> {
     }
     throw e
   }
-  return confirmWithBackend(info)
+  return confirmWithBackend(info, true)
 }
 
 /** « Restaurer les achats » (obligatoire pour l'App Store) : nouveau téléphone, réinstallation. */
@@ -86,26 +86,31 @@ export async function restore(): Promise<BillingStatus> {
   return confirmWithBackend(await Purchases.restorePurchases())
 }
 
-const SYNC_RETRY_DELAYS_MS = [1500, 3000, 5000]
+// Après un achat : jusqu'à ~20 s pour que RevenueCat (relu par le backend) voie l'abonnement.
+// En sandbox, l'enregistrement de l'achat chez RevenueCat peut prendre plusieurs secondes.
+const PURCHASE_RETRY_DELAYS_MS = [1000, 2000, 3000, 5000, 8000]
 
 /**
- * Fait valider l'achat par le backend, qui relit RevenueCat. Si le store a déjà confirmé
- * l'abonnement mais que le backend ne le voit pas encore (RevenueCat ou le webhook en
- * retard), on réessaie quelques secondes ; puis on le dit, plutôt que de ne rien débloquer
- * sans explication.
+ * Fait valider l'achat par le backend, qui relit RevenueCat. Après un achat réussi, on
+ * réessaie tant que Premium n'est pas actif, puis on le dit clairement : ne rien débloquer
+ * en silence pousse à acheter une deuxième fois. Pour « Restaurer », une seule lecture
+ * suffit (le paywall dit s'il n'y avait rien à restaurer), sauf si le store voit un
+ * abonnement actif.
  */
-async function confirmWithBackend(info: CustomerInfo): Promise<BillingStatus> {
+async function confirmWithBackend(info: CustomerInfo, afterPurchase = false): Promise<BillingStatus> {
   const storeConfirmed = Object.keys(info.entitlements.active).length > 0
+  const retry = afterPurchase || storeConfirmed
   let status = await api.storeSync()
-  for (const delay of SYNC_RETRY_DELAYS_MS) {
-    if (status.access || !storeConfirmed) return status
+  for (const delay of retry ? PURCHASE_RETRY_DELAYS_MS : []) {
+    if (status.access) return status
     await new Promise((resolve) => setTimeout(resolve, delay))
     status = await api.storeSync()
   }
-  if (!status.access && storeConfirmed) {
+  if (!status.access && retry) {
     throw new Error(
-      'L’App Store a confirmé votre abonnement, mais son activation prend plus de temps que prévu. ' +
-        'Touchez « Restaurer mes achats » dans quelques instants.',
+      'L’App Store a bien enregistré votre achat, mais Premium n’est pas encore activé. ' +
+        'N’achetez pas une seconde fois : touchez « Restaurer mes achats » dans une minute. ' +
+        'Si rien ne change, écrivez-nous depuis Réglages › Nous écrire.',
     )
   }
   return status

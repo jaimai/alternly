@@ -99,6 +99,7 @@ export default function Settings() {
           <NavRow label="Synchroniser mon agenda" icon="calendar" href="/settings/calendar-sync" />
           <NavRow label="Journal de garde (privé)" icon="pencil" href="/journal" />
           <NavRow label="Historique du foyer" href="/settings/history" />
+          <NavRow label="Nous écrire" href="/settings/feedback" />
           <Pressable
             accessibilityRole="button"
             onPress={() => setWhatsNewOpen(true)}
