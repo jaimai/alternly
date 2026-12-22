@@ -5,7 +5,6 @@ import { api, ApiError } from '../api'
 import { track } from '../analytics'
 import { EV } from '../analyticsEvents'
 import { useAuth } from '../auth'
-import Paywall from '../components/Paywall'
 import Spinner from '../components/Spinner'
 import RuleWizard from '../components/RuleWizard'
 import type { RuleFormValue } from '../components/RuleForm'
@@ -14,7 +13,7 @@ import { clearToolPrefill, readToolPrefill } from '../toolPrefill'
 
 export default function OnboardingPage() {
   const { t, i18n } = useTranslation()
-  const { user, billing, refreshHousehold, refreshBilling } = useAuth()
+  const { user, refreshHousehold } = useAuth()
   const navigate = useNavigate()
   // « Recommencer la configuration » (réglages) : reprend la règle de garde pas à pas.
   const [params] = useSearchParams()
@@ -143,9 +142,9 @@ export default function OnboardingPage() {
       // L'invitation de l'autre parent n'est plus une étape de l'inscription : les
       // nouveaux inscrits quittaient l'app dès qu'elle s'affichait, sans avoir vu
       // leur calendrier. Elle est proposée sur le calendrier, dans les réglages et
-      // par e-mail (J3, J7). Freemium : l'abonnement (skippable) reste proposé ici.
-      if (billing && !billing.access) setStep(3)
-      else navigate('/app', { replace: true })
+      // par e-mail (J3, J7). L'offre Premium non plus : elle est proposée dans le
+      // calendrier après quelques jours d'usage (voir premiumNudge.ts).
+      navigate('/app', { replace: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : t('onboarding.errorGeneric'))
     } finally {
@@ -154,22 +153,6 @@ export default function OnboardingPage() {
   }
 
   if (loading) return <Spinner />
-
-  if (step === 3 && user) {
-    return (
-      <Paywall
-        user={user}
-        onSubscribed={() => {
-          refreshBilling()
-          navigate('/app', { replace: true })
-        }}
-        onSkip={() => navigate('/app', { replace: true })}
-        feature="onboarding"
-        title={t('onboarding.paywallTitle')}
-        subtitle={t('onboarding.paywallSubtitle')}
-      />
-    )
-  }
 
   return (
     <div className="auth-page" style={{ maxWidth: 520 }}>

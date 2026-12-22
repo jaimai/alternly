@@ -213,7 +213,10 @@ consentement). PostHog renseigne aussi `$initial_utm_*` sur la personne après c
 ### Monétisation
 | Événement | Source | Quand | Propriétés |
 | --- | --- | --- | --- |
-| `paywall_viewed` | C | paywall affiché | `feature` (expenses, wall, journal, pension, onboarding…), `solo` (l'autre parent n'a pas rejoint) |
+| `paywall_viewed` | C | paywall affiché | `feature` (expenses, wall, journal, pension, calendar_nudge ; onboarding jusqu'à fin décembre 2026), `solo` (l'autre parent n'a pas rejoint) |
+| `premium_nudge_shown` | C | encadré Premium du calendrier affiché (compte gratuit d'au moins 3 jours), une fois par jour au plus | `feature` (calendar_sync), `solo` |
+| `premium_nudge_clicked` | C | clic sur son bouton (ouvre l'offre, `paywall_viewed` avec `feature` = `calendar_nudge`) | `feature`, `solo` |
+| `premium_nudge_dismissed` | C | encadré fermé (masqué 30 jours) | `feature`, `solo` |
 | `feature_teaser_viewed` | C | écran « découverte » d'une fonction premium (compte gratuit), avant l'offre | `feature`, `solo` |
 | `feature_teaser_cta` | C | clic « Essayer » sur cet écran (ouvre l'offre, `paywall_viewed` avec `feature` = `teaser_<fonction>`) | `feature`, `solo` |
 | `checkout_opened` | C | ouverture du checkout Paddle | `plan`, `source` (dont `offer_email`), `discount` (code d'offre appliqué) |

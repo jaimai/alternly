@@ -23,6 +23,9 @@ export const EV = {
   childAdded: 'child_added', // source: onboarding|settings
   inviteCreated: 'invite_created',
   invitePromptClicked: 'invite_prompt_clicked', // source: calendar
+  premiumNudgeShown: 'premium_nudge_shown', // feature, solo ; une fois par jour au plus
+  premiumNudgeClicked: 'premium_nudge_clicked',
+  premiumNudgeDismissed: 'premium_nudge_dismissed',
   invitePromptShown: 'invite_prompt_shown', // source: after_adjust
   inviteShared: 'invite_shared', // channel: native|whatsapp|sms|email|copy|qr|alternly_email, source
   inviteMessageEdited: 'invite_message_edited', // source

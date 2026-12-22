@@ -1,8 +1,6 @@
 {
   "onboarding.errorGeneric": "Erreur",
   "onboarding.defaultHouseholdName": "Foyer de {{name}}",
-  "onboarding.paywallTitle": "Votre calendrier est prêt",
-  "onboarding.paywallSubtitle": "Le calendrier est gratuit. Débloquez les dépenses, le mur et la synchronisation quand vous voulez.",
   "onboarding.welcomeTitle": "Bienvenue !",
   "onboarding.welcomeSubtitle": "Configurons votre calendrier en trois étapes.",
   "onboarding.householdHeading": "Votre foyer",

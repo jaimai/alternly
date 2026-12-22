@@ -14,8 +14,6 @@
   "paywall.opening": "Ouverture du paiement…",
   "paywall.subscribe": "S'abonner",
   "paywall.paymentSoon": "Le paiement sera bientôt disponible.",
-  "paywall.continueFree": "Continuer en gratuit",
-  "paywall.logout": "Se déconnecter",
   "paywall.securePayment": "Paiement sécurisé par Paddle. Voir nos",
   "paywall.refundTerms": "conditions de remboursement",
   "paywall.gateTitle": "{{feature}} — fonctionnalité premium",
@@ -38,5 +36,8 @@
   "paywall.featurePension": "Pension alimentaire",
   "paywall.perkPension": "Suivi de la pension alimentaire et revalorisation",
   "paywall.perkClaim": "Demandes de remboursement en PDF, même si l’autre parent n’utilise pas Alternly",
-  "paywall.subtitleSolo": "Même si l’autre parent n’utilise pas Alternly : tenez votre journal, réclamez vos frais et suivez la pension."
+  "paywall.subtitleSolo": "Même si l’autre parent n’utilise pas Alternly : tenez votre journal, réclamez vos frais et suivez la pension.",
+  "paywall.nudgeTitle": "Vos jours de garde dans l’agenda de votre téléphone",
+  "paywall.nudgeBody": "Avec Premium, votre planning s’affiche dans Google Agenda ou Apple Calendar et suit chaque changement.",
+  "paywall.nudgeDismiss": "Masquer cette proposition"
 }

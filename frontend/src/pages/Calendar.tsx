@@ -12,6 +12,7 @@ import ExceptionDialog from '../components/ExceptionDialog'
 import Icon from '../components/Icon'
 import InviteShare from '../components/InviteShare'
 import Modal from '../components/Modal'
+import PremiumNudge from '../components/PremiumNudge'
 import Spinner from '../components/Spinner'
 import {
   cachedCalendar,
@@ -31,13 +32,14 @@ import TopBar from '../components/TopBar'
 import { addDays, todayIso } from '../dates'
 import { useFormat } from '../format'
 import { isSolo } from '../members'
+import { premiumNudgeDue } from '../premiumNudge'
 import type { CalendarResponse, RecurringRuleInput, ScheduleException } from '../types'
 import { describeRule, ruleInput } from '../recurring'
 
 export default function CalendarPage() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const { user, setUser, household, householdLoaded, refreshHousehold } = useAuth()
+  const { user, setUser, billing, household, householdLoaded, refreshHousehold } = useAuth()
   const [data, setData] = useState<CalendarResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [exceptions, setExceptions] = useState<ScheduleException[]>([])
@@ -52,6 +54,14 @@ export default function CalendarPage() {
   const [selectedDay, setSelectedDay] = useState<string | null>(null)
   const [inviteOpen, setInviteOpen] = useState(false)
   const [inviteReady, setInviteReady] = useState(false)
+  const [nudgeClosed, setNudgeClosed] = useState(false)
+  // Décidé une fois par visite : un clic met l'offre en pause, sans fermer la fenêtre ouverte.
+  const userId = user?.id
+  const createdAt = user?.created_at
+  const nudgeDue = useMemo(
+    () => userId !== undefined && premiumNudgeDue({ id: userId, created_at: createdAt }, todayIso()),
+    [userId, createdAt],
+  )
   const [error, setError] = useState<string | null>(null)
   // « Ajuster mon planning » : jours touchés (date → parent visé, ajustement à retirer
   // quand le jour revient au rythme), enregistrés d'un coup.
@@ -353,6 +363,8 @@ export default function CalendarPage() {
 
   const expiringTomorrow = exceptions.filter((e) => e.status === 'pending' && e.date_start === todayIso(1))
   const solo = household ? isSolo(household.members) : false
+  // Un seul encadré à la fois : l'offre prend la place de l'invitation, qui revient ensuite.
+  const showNudge = nudgeDue && !nudgeClosed && !adjusting && billing !== null && !billing.access
 
   return (
     <>
@@ -380,7 +392,8 @@ export default function CalendarPage() {
             onResolved={onChanged}
           />
         )}
-        {solo && (
+        {showNudge && user && <PremiumNudge user={user} solo={solo} onClose={() => setNudgeClosed(true)} />}
+        {solo && !showNudge && (
           <div className="callout callout-invite">
             <div>
               <strong>{t('calendar.soloTitle')}</strong>

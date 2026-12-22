@@ -332,7 +332,7 @@ E-mail **unique** envoyé par le cron `lifecycle` (après la séquence d'accueil
 un e-mail par jour) aux parents gratuits joignables :
 
 - **intérêt pour Premium** : paywall vu (Dépenses / Mur en gratuit, bouton « Premium »,
-  bouton Premium des réglages — pas le paywall de fin d'onboarding montré à tous)
+  bouton Premium des réglages, encadré du calendrier après clic)
   il y a **48 h** à 30 j, sans souscription ; jamais avant J+3 ;
 - **filet de sécurité** : parent actif (règle de garde posée) à **J+10–14** qui n'a jamais
   vu le paywall.
