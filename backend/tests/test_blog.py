@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -183,6 +184,8 @@ def test_new_seo_guides_render_with_structured_data(client):
         "pension-alimentaire-impayee-que-faire",
         "garde-alternee-caf-allocations-familiales",
         "garde-alternee-impots-parts-fiscales",
+        "semaines-paires-impaires-2027-garde-alternee",
+        "vacances-fevrier-2027-garde-alternee",
     ):
         r = client.get(f"/blog/{slug}")
         assert r.status_code == 200, slug
@@ -195,8 +198,22 @@ def test_new_seo_guides_render_with_structured_data(client):
 def test_llms_txt_and_robots_cover_new_guides(client):
     text = client.get("/llms.txt").text
     for slug in ("pension-alimentaire-impayee-que-faire", "garde-alternee-caf-allocations-familiales",
-                 "garde-alternee-impots-parts-fiscales"):
+                 "garde-alternee-impots-parts-fiscales", "semaines-paires-impaires-2027-garde-alternee",
+                 "vacances-fevrier-2027-garde-alternee"):
         assert f"/blog/{slug}" in text
     robots = client.get("/robots.txt").text
     for agent in ("GPTBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended"):
         assert f"User-agent: {agent}" in robots
+
+
+def test_week_parity_table_matches_iso_calendar():
+    """Chaque semaine du tableau 2027 porte le bon numéro et les bonnes dates."""
+    months = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre").split()
+
+    def label(d: date) -> str:
+        return f"{'1er' if d.day == 1 else d.day} {months[d.month - 1]}"
+
+    body = next(a for a in load_articles() if a.slug == "semaines-paires-impaires-2027-garde-alternee").body_md
+    for week in range(1, 53):
+        monday = date.fromisocalendar(2027, week, 1)
+        assert f"| **{week}** | {label(monday)} au {label(monday + timedelta(days=6))}" in body, week

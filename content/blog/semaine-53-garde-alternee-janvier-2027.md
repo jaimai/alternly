@@ -2,6 +2,7 @@
 title: "Semaine 53 : deux semaines impaires d'affilée en garde alternée (janvier 2027)"
 description: "2026 compte 53 semaines : la semaine 53 et la semaine 1 de 2027 sont toutes les deux impaires. Qui a les enfants à la rentrée de janvier quand le jugement parle de semaines paires et impaires ? Explications et solutions."
 date: 2026-11-03
+updated: 2026-12-22
 ---
 
 > **Réponse rapide** — En 2026, l'année compte **53 semaines** : la semaine 53
@@ -92,6 +93,9 @@ La semaine 53 ne crée donc pas de double semaine. Si votre décision suit
 vraiment la parité des numéros de semaine, et que vous avez convenu de
 l'appliquer à la lettre, il suffit d'**ajuster la semaine concernée** : l'autre
 parent est prévenu et le calendrier se met à jour pour vous deux.
+
+Pour la suite de l'année, voir le
+[tableau des semaines paires et impaires 2027](/blog/semaines-paires-impaires-2027-garde-alternee).
 
 Pour vérifier vos dates de Noël et le jour du passage de bras, utilisez
 l'outil gratuit [Qui a les enfants à Noël ?](/outils/noel-garde-alternee).

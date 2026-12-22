@@ -2,6 +2,7 @@
 title: "Calendrier de garde alternée 2027 : toutes les vacances scolaires et l'année impaire"
 description: "Vacances d'hiver, de printemps, d'été, Toussaint et Noël 2027 par zone A, B, C, avec le partage par moitié et les jours de passage. 2027 est une année impaire : qui a quelle moitié ?"
 date: 2026-10-24
+updated: 2026-12-22
 ---
 
 > **Réponse rapide** — 2027 est une **année impaire** : avec un partage par
@@ -44,6 +45,9 @@ la passation a lieu le dimanche du milieu des vacances.
 | B | du sam. 20 février au lun. 8 mars | du 20 au 27 février | du 28 février au 7 mars | dim. 28 février |
 
 En 2027, le parent « années impaires » a la **1re moitié**.
+
+Séjour au ski, semaine de reprise, jour de passage : le détail est dans
+[vacances de février 2027 en garde alternée](/blog/vacances-fevrier-2027-garde-alternee).
 
 Zone A : académies de Besançon, Bordeaux, Clermont-Ferrand, Dijon, Grenoble,
 Limoges, Lyon et Poitiers. Zone C : Créteil, Montpellier, Paris, Toulouse et
