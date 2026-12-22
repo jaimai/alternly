@@ -2164,6 +2164,27 @@ fieldset.departure .choice { padding-block: 10px; }
   background: var(--pine-soft);
 }
 
+/* Offre Premium dans le calendrier : croix de fermeture dans l'angle */
+.callout-premium {
+  position: relative;
+  border-style: solid;
+  padding-right: 48px;
+}
+.callout-premium .callout-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+}
+.callout-premium .callout-close:hover { color: var(--ink); }
+
 /* Règle de garde à l'inscription : 4 micro-étapes (RuleWizard) */
 .wz { display: flex; flex-direction: column; gap: 14px; }
 .wz-top { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }

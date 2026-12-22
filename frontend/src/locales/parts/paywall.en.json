@@ -14,8 +14,6 @@
   "paywall.opening": "Opening payment…",
   "paywall.subscribe": "Subscribe",
   "paywall.paymentSoon": "Payment will be available soon.",
-  "paywall.continueFree": "Continue with the free plan",
-  "paywall.logout": "Log out",
   "paywall.securePayment": "Secure payment by Paddle. See our",
   "paywall.refundTerms": "refund terms",
   "paywall.gateTitle": "{{feature}} — premium feature",
@@ -38,5 +36,8 @@
   "paywall.featurePension": "Child support",
   "paywall.perkPension": "Child support tracking and revaluation",
   "paywall.perkClaim": "Reimbursement requests as PDF, even if your co-parent doesn’t use Alternly",
-  "paywall.subtitleSolo": "Even if your co-parent doesn’t use Alternly: keep your journal, claim your expenses and track child support."
+  "paywall.subtitleSolo": "Even if your co-parent doesn’t use Alternly: keep your journal, claim your expenses and track child support.",
+  "paywall.nudgeTitle": "Your custody days in your phone’s calendar",
+  "paywall.nudgeBody": "With Premium, your schedule shows up in Google or Apple Calendar and follows every change.",
+  "paywall.nudgeDismiss": "Hide this suggestion"
 }

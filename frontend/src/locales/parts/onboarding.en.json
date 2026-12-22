@@ -1,8 +1,6 @@
 {
   "onboarding.errorGeneric": "Something went wrong",
   "onboarding.defaultHouseholdName": "{{name}}'s household",
-  "onboarding.paywallTitle": "Your calendar is ready",
-  "onboarding.paywallSubtitle": "The calendar is free. Unlock expenses, the wall, and sync whenever you're ready.",
   "onboarding.welcomeTitle": "Welcome!",
   "onboarding.welcomeSubtitle": "Let's set up your calendar in three steps.",
   "onboarding.householdHeading": "Your household",
